@@ -1,5 +1,5 @@
 /* The unified workspace follows the approved, compact Chinese dashboard. */
-.workspace-shell {
+.workspace-frame {
   --ws-bg: var(--color-kumo-base);
   --ws-soft: var(--color-kumo-recessed);
   --ws-line: var(--color-kumo-line);
@@ -9,7 +9,93 @@
   --ws-amber: light-dark(#9b6418, #e3b76a);
   --ws-green: light-dark(#39775b, #8dc7a5);
   display: flex;
+  flex-direction: column;
   height: 100dvh;
+  min-height: 0;
+  color: var(--ws-ink);
+  background: var(--ws-bg);
+}
+.foyria-eco-bar {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  flex: none;
+  padding: 4px 16px;
+  background: var(--ws-soft);
+  border-bottom: 1px solid var(--ws-line);
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.foyria-eco-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.foyria-eco-brand {
+  margin-right: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ws-muted);
+}
+.foyria-eco-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  color: var(--ws-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.foyria-eco-link:hover {
+  background: var(--color-kumo-tint);
+  border-color: var(--ws-line);
+  color: var(--ws-ink);
+}
+.foyria-eco-link:focus-visible {
+  outline: 2px solid var(--color-kumo-brand);
+  outline-offset: 2px;
+}
+.foyria-eco-link.is-current {
+  border-color: light-dark(rgba(217, 119, 6, 0.35), rgba(245, 158, 11, 0.4));
+  background: light-dark(rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0.16));
+  color: light-dark(#b45309, #fbbf24);
+  font-weight: 600;
+}
+.foyria-eco-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex: none;
+}
+.foyria-eco-dot-ops {
+  background: #3b82f6;
+}
+.foyria-eco-dot-seo {
+  background: #10b981;
+}
+.foyria-eco-dot-gw {
+  background: #8b5cf6;
+}
+.foyria-eco-dot-inbox {
+  background: #f59e0b;
+}
+@media (max-width: 650px) {
+  .foyria-eco-bar {
+    padding: 4px 12px;
+  }
+  .foyria-eco-brand {
+    display: none;
+  }
+}
+.workspace-shell {
+  display: flex;
+  flex: 1;
   min-height: 0;
   color: var(--ws-ink);
   background: var(--ws-bg);

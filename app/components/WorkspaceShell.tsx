@@ -9,6 +9,7 @@ import {
 import { NavLink, Link, useLocation, useMatch } from "react-router";
 import Sidebar from "./Sidebar";
 import WorkspaceCompose from "./WorkspaceCompose";
+import FoyriaEcosystemBar from "./FoyriaEcosystemBar";
 import { useQuery } from "@tanstack/react-query";
 import api from "~/services/api";
 
@@ -33,11 +34,13 @@ export default function WorkspaceShell({
   });
   const composeFrom = mailbox || detail.data?.case.mailboxId;
   return (
-    <div className="workspace-shell">
+    <div className="workspace-frame">
       <a className="workspace-skip" href="#workspace-content">
         跳到主要内容
       </a>
-      <aside className="workspace-rail">
+      <FoyriaEcosystemBar />
+      <div className="workspace-shell">
+        <aside className="workspace-rail">
         <Link className="workspace-brand" to="/">
           <EnvelopeIcon size={22} weight="bold" />
           <span>
@@ -82,6 +85,7 @@ export default function WorkspaceShell({
         {children}
       </div>
       <WorkspaceCompose />
+      </div>
     </div>
   );
 }
